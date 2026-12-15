@@ -1,0 +1,39 @@
+# The in-app updater's second address: the newest published release's latest.json, on the `updates` branch and served
+# by raw.githubusercontent.com. The updater tries it when GitHub's release links time out (they have, for hours, while
+# raw files and the API kept working). Runs when a release is published, or by hand.
+name: Update feed
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: updates
+      - name: Put the newest release's latest.json on the updates branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p latest.json -D "$RUNNER_TEMP"
+          cp "$RUNNER_TEMP/latest.json" latest.json
+          # Only a feed the updater can read goes out.
+          node -e 'const j = JSON.parse(require("fs").readFileSync("latest.json", "utf8")); if (!j.version || !Object.keys(j.platforms ?? {}).length) process.exit(1)'
+          if git diff --quiet -- latest.json; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add latest.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update feed: $TAG"
+          git push origin HEAD:updates
+          echo "updates branch now serves $TAG"

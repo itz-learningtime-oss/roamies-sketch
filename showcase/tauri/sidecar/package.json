@@ -1,0 +1,36 @@
+{
+  "name": "roamies-sidekick",
+  "description": "The Roamies agent: a Node sidecar for the Roamies desktop app",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KenKaiii/Roamies.git",
+    "directory": "showcase/tauri/sidecar"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "./bundle.sh",
+    "test": "node test/run.mjs",
+    "test:live": "node bench/memory.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.337",
+    "@kenkaiiii/gg-agent": "7.13.3",
+    "@kenkaiiii/gg-ai": "7.13.3",
+    "@kenkaiiii/gg-core": "7.13.3",
+    "@kenkaiiii/gg-engine": "7.13.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.15",
+    "unpdf": "2.2.3"
+  },
+  "overrides": {
+    "@anthropic-ai/sandbox-runtime": { "zod": "$zod" }
+  }
+}

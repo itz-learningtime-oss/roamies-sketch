@@ -1,0 +1,477 @@
+{
+  "features": [
+    {
+      "id": "desktop-roamie",
+      "name": "Desktop Roamie",
+      "area": "Companion",
+      "say": "Puts an animated sidekick on the desktop that follows your cursor and reacts to what it's doing.",
+      "files": [
+        "showcase/desktop.html",
+        "showcase/roamies/core.js",
+        "showcase/roamies/10-dither.js",
+        "showcase/roamies/12-sidekick.js",
+        "showcase/roamies/agent.js",
+        "showcase/roamies/agent-tools.js",
+        "showcase/roamies/glass.js",
+        "showcase/roamies/markdown.js",
+        "showcase/tauri/sidecar/reply.mjs",
+        "showcase/tauri/sidecar/activity.mjs",
+        "showcase/tauri/src-tauri/voice/buddy.swift",
+        "showcase/tauri/src-tauri/voice/screens.swift",
+        "showcase/tauri/src-tauri/voice/spaces.swift",
+        "showcase/tauri/src-tauri/src/snapshot.rs",
+        "showcase/tauri/src-tauri/src/bin/roamies-overlay.rs",
+        "showcase/tauri/src-tauri/src/linux.rs",
+        "showcase/roamies/sfx.js"
+      ],
+      "links": [
+        "looks",
+        "chat-agent"
+      ]
+    },
+    {
+      "id": "looks",
+      "name": "Character Looks",
+      "area": "Companion",
+      "say": "Lets you switch the sidekick between looks such as the blob, the JARVIS globe and hologram characters.",
+      "files": [
+        "showcase/roamies/jarvis.js",
+        "showcase/roamies/people.js",
+        "showcase/tauri/sidecar/looknote.mjs"
+      ],
+      "links": [
+        "desktop-roamie",
+        "settings-panel",
+        "spoken-replies"
+      ]
+    },
+    {
+      "id": "notch-capsule",
+      "name": "Notch Capsule",
+      "area": "Companion",
+      "say": "Lets the sidekick appear from the top of the screen or the Mac's notch instead of beside the cursor.",
+      "files": [
+        "showcase/roamies/notch.js",
+        "showcase/tauri/sidecar/notch.mjs"
+      ],
+      "links": [
+        "desktop-roamie",
+        "looks"
+      ]
+    },
+    {
+      "id": "game-mode",
+      "name": "Game Mode",
+      "area": "Companion",
+      "say": "Moves the sidekick to a side panel while a full-screen game holds the cursor.",
+      "files": [
+        "showcase/roamies/sidebar.js",
+        "showcase/tauri/src-tauri/src/fullscreen.rs"
+      ],
+      "links": [
+        "desktop-roamie"
+      ]
+    },
+    {
+      "id": "push-to-talk",
+      "name": "Push to Talk",
+      "area": "Voice",
+      "say": "Hold the talk keys (or tap for hands-free) and speak; your words are transcribed on your own computer.",
+      "files": [
+        "showcase/tauri/src-tauri/voice/main.swift",
+        "showcase/tauri/src-tauri/voice/wave.swift",
+        "showcase/tauri/src-tauri/src/voice.rs",
+        "showcase/tauri/src-tauri/voice-win/src/main.rs",
+        "showcase/tauri/src-tauri/voice-win/src/audio.rs",
+        "showcase/tauri/src-tauri/voice-win/src/keys.rs",
+        "showcase/tauri/src-tauri/voice-win/src/onnx.rs",
+        "showcase/tauri/sidecar/speech.mjs",
+        "showcase/tauri/sidecar/voicemodel.mjs",
+        "showcase/tauri/fetch-onnxruntime.sh"
+      ],
+      "links": [
+        "chat-agent",
+        "wake-word",
+        "circle-to-ask"
+      ]
+    },
+    {
+      "id": "wake-word",
+      "name": "Wake Word",
+      "area": "Voice",
+      "say": "Starts listening when you say \"Hey Roamies\" or a name you choose.",
+      "files": [
+        "showcase/tauri/src-tauri/voice-win/src/wake.rs",
+        "showcase/tauri/sidecar/wakename.mjs"
+      ],
+      "links": [
+        "push-to-talk",
+        "live-talk"
+      ]
+    },
+    {
+      "id": "live-talk",
+      "name": "Live Conversation",
+      "area": "Voice",
+      "say": "Keeps a spoken back-and-forth going without keys until you say goodbye or go quiet.",
+      "files": [
+        "showcase/tauri/sidecar/live.mjs"
+      ],
+      "links": [
+        "wake-word",
+        "spoken-replies"
+      ]
+    },
+    {
+      "id": "spoken-replies",
+      "name": "Spoken Replies",
+      "area": "Voice",
+      "say": "Reads replies aloud in the look's voice through Fish Audio, Gemini or VoiceStudio.",
+      "files": [
+        "showcase/roamies/voice-out.js",
+        "showcase/tauri/sidecar/speaker.mjs",
+        "showcase/tauri/sidecar/fish.mjs",
+        "showcase/tauri/sidecar/gemini.mjs",
+        "showcase/tauri/sidecar/voicestudio.mjs",
+        "showcase/tauri/sidecar/msgpack.mjs",
+        "showcase/tauri/sidecar/beats/"
+      ],
+      "links": [
+        "looks",
+        "api-keys"
+      ]
+    },
+    {
+      "id": "circle-to-ask",
+      "name": "Circle to Ask",
+      "area": "Voice",
+      "say": "Lets you circle or mark something on screen while talking, or snap an area, so the sidekick knows what you mean.",
+      "files": [
+        "showcase/tauri/src-tauri/voice/ink.swift",
+        "showcase/tauri/src-tauri/voice-win/src/ink.rs",
+        "showcase/roamies/pen.js",
+        "showcase/tauri/sidecar/marks.mjs",
+        "showcase/tauri/src-tauri/shared/shot.swift"
+      ],
+      "links": [
+        "push-to-talk",
+        "chat-agent"
+      ]
+    },
+    {
+      "id": "type-to-ask",
+      "name": "Type to Ask",
+      "area": "Voice",
+      "say": "Opens a small text field by the cursor with a quick tap of two keys so you can type a request.",
+      "files": [
+        "showcase/roamies/ask-bar.js",
+        "showcase/tauri/src-tauri/src/tap.rs"
+      ],
+      "links": [
+        "chat-agent",
+        "settings-panel"
+      ]
+    },
+    {
+      "id": "chat-agent",
+      "name": "Sidekick Chat",
+      "area": "Agent",
+      "say": "Answers your requests with an AI model that can see the screen and use tools, and remembers the conversation.",
+      "files": [
+        "showcase/tauri/sidecar/agentstream.mjs",
+        "showcase/tauri/sidecar/brain.mjs",
+        "showcase/tauri/sidecar/lean.mjs",
+        "showcase/tauri/sidecar/lite.mjs",
+        "showcase/tauri/sidecar/quote.mjs",
+        "showcase/tauri/sidecar/platform.mjs",
+        "showcase/tauri/sidecar/about.mjs",
+        "showcase/tauri/sidecar/errors.mjs",
+        "showcase/tauri/sidecar/claudecode.mjs",
+        "showcase/tauri/src-tauri/src/sidecar.rs",
+        "showcase/roamies/agent-cards.js"
+      ],
+      "links": [
+        "model-choice",
+        "app-control",
+        "safety",
+        "memory-reminders"
+      ]
+    },
+    {
+      "id": "app-control",
+      "name": "Use Your Apps",
+      "area": "Agent",
+      "say": "Reads windows, clicks, types and works other apps, files and commands for you.",
+      "files": [
+        "showcase/tauri/sidecar/tools.mjs",
+        "showcase/tauri/sidecar/pointing.mjs",
+        "showcase/tauri/src-tauri/hands/",
+        "showcase/tauri/src-tauri/hands-win/",
+        "showcase/tauri/src-tauri/hands-linux/"
+      ],
+      "links": [
+        "safety",
+        "chat-agent"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Safety Checks",
+      "area": "Agent",
+      "say": "Asks before risky actions and never touches protected apps, files or sites.",
+      "files": [
+        "showcase/tauri/sidecar/safety.mjs"
+      ],
+      "links": [
+        "app-control",
+        "skills",
+        "connections"
+      ]
+    },
+    {
+      "id": "drawing",
+      "name": "Draw on Screen",
+      "area": "Agent",
+      "say": "Explains things by drawing marks, cards, diagrams, maps and 3D models on your screen.",
+      "files": [
+        "showcase/roamies/ink.js",
+        "showcase/roamies/ink3d.js",
+        "showcase/roamies/world.js",
+        "showcase/tauri/sidecar/draw.mjs",
+        "showcase/tauri/sidecar/countries.mjs",
+        "showcase/tauri/sidecar/cardimage.mjs"
+      ],
+      "links": [
+        "chat-agent",
+        "research-card"
+      ]
+    },
+    {
+      "id": "research-card",
+      "name": "Research Card",
+      "area": "Agent",
+      "say": "Shows web answers and lists on a card with points and the sites used.",
+      "files": [
+        "showcase/roamies/agent-panel.js"
+      ],
+      "links": [
+        "chat-agent",
+        "drawing"
+      ]
+    },
+    {
+      "id": "background-agents",
+      "name": "Background Agents",
+      "area": "Agent",
+      "say": "Sends agents off to do bigger jobs in their own folder while you keep chatting, and shows what they made.",
+      "files": [
+        "showcase/tauri/sidecar/agents.mjs",
+        "showcase/tauri/sidecar/agentrun.mjs",
+        "showcase/tauri/sidecar/subagents.mjs",
+        "showcase/roamies/agent-home.js",
+        "showcase/roamies/minis.js"
+      ],
+      "links": [
+        "chat-agent",
+        "scheduled-jobs",
+        "model-choice"
+      ]
+    },
+    {
+      "id": "scheduled-jobs",
+      "name": "Scheduled Jobs",
+      "area": "Agent",
+      "say": "Runs agent work on a schedule, like a weekday news summary.",
+      "files": [
+        "showcase/tauri/sidecar/jobs.mjs"
+      ],
+      "links": [
+        "background-agents"
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Skills",
+      "area": "Agent",
+      "say": "Learns or installs how-tos and reuses them when a request fits.",
+      "files": [
+        "showcase/tauri/sidecar/skills.mjs"
+      ],
+      "links": [
+        "chat-agent",
+        "safety"
+      ]
+    },
+    {
+      "id": "connections",
+      "name": "App Connections",
+      "area": "Agent",
+      "say": "Connects other apps and services through their MCP servers so the sidekick can use them.",
+      "files": [
+        "showcase/tauri/sidecar/mcp.mjs"
+      ],
+      "links": [
+        "chat-agent",
+        "safety",
+        "api-keys"
+      ]
+    },
+    {
+      "id": "memory-reminders",
+      "name": "Memory & Reminders",
+      "area": "You & Settings",
+      "say": "Remembers facts and commitments about you and reminds you when things are due, with snoozing.",
+      "files": [
+        "showcase/tauri/sidecar/store.mjs",
+        "showcase/tauri/sidecar/snooze.mjs",
+        "showcase/tauri/sidecar/datadir.mjs"
+      ],
+      "links": [
+        "chat-agent",
+        "memory-sync",
+        "morning-brief"
+      ]
+    },
+    {
+      "id": "memory-sync",
+      "name": "Memory Sync",
+      "area": "You & Settings",
+      "say": "Shares reminders and memory between your computers through a folder you already sync.",
+      "files": [
+        "showcase/tauri/sidecar/sync.mjs"
+      ],
+      "links": [
+        "memory-reminders"
+      ]
+    },
+    {
+      "id": "morning-brief",
+      "name": "Morning Briefing",
+      "area": "You & Settings",
+      "say": "Starts your first chat of the day with what's on today, including Todoist if you like.",
+      "files": [
+        "showcase/tauri/sidecar/brief.mjs"
+      ],
+      "links": [
+        "memory-reminders"
+      ]
+    },
+    {
+      "id": "focus-mode",
+      "name": "Focus Mode",
+      "area": "You & Settings",
+      "say": "Runs a timed work block and playfully nudges you when you drift to a distraction.",
+      "files": [
+        "showcase/tauri/sidecar/focus.mjs"
+      ],
+      "links": [
+        "app-control"
+      ]
+    },
+    {
+      "id": "setup-guide",
+      "name": "Setup Guide",
+      "area": "You & Settings",
+      "say": "Walks you through permissions, connecting an AI, voice, shortcuts and a get-to-know-you chat.",
+      "files": [
+        "showcase/onboarding/",
+        "showcase/tauri/sidecar/intro.mjs",
+        "showcase/tauri/sidecar/providers.mjs"
+      ],
+      "links": [
+        "model-choice",
+        "api-keys",
+        "push-to-talk"
+      ]
+    },
+    {
+      "id": "settings-panel",
+      "name": "Settings Panel",
+      "area": "You & Settings",
+      "say": "The window from the menu bar or tray with Home, Memory, token usage and pages for every setting, including shortcuts.",
+      "files": [
+        "showcase/panel/index.html",
+        "showcase/panel/panel.css",
+        "showcase/panel/panel.js",
+        "showcase/tauri/sidecar/wintray.mjs",
+        "showcase/tauri/sidecar/usage.mjs"
+      ],
+      "links": [
+        "model-choice",
+        "looks",
+        "memory-reminders"
+      ]
+    },
+    {
+      "id": "model-choice",
+      "name": "Models & Backups",
+      "area": "You & Settings",
+      "say": "Picks the AI model per kind of job, falls back to backups at limits, and supports local models.",
+      "files": [
+        "showcase/tauri/sidecar/route.mjs",
+        "showcase/tauri/sidecar/limits.mjs",
+        "showcase/tauri/sidecar/effort.mjs",
+        "showcase/tauri/sidecar/local.mjs",
+        "showcase/tauri/sidecar/catalogs.mjs"
+      ],
+      "links": [
+        "chat-agent",
+        "api-keys"
+      ]
+    },
+    {
+      "id": "api-keys",
+      "name": "Sign-in & Keys",
+      "area": "You & Settings",
+      "say": "Keeps your sign-ins and API keys in the system's secure store.",
+      "files": [
+        "showcase/tauri/sidecar/secrets.mjs"
+      ],
+      "links": [
+        "model-choice",
+        "spoken-replies"
+      ]
+    },
+    {
+      "id": "updates",
+      "name": "Updates & What's New",
+      "area": "You & Settings",
+      "say": "Installs signed app updates and shows what changed afterwards.",
+      "files": [
+        "showcase/tauri/sidecar/whatsnew.mjs",
+        "showcase/panel/whatsnew.json",
+        "showcase/tauri/src-tauri/tauri.conf.json"
+      ],
+      "links": [
+        "settings-panel"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "name": "Diagnostics Report",
+      "area": "You & Settings",
+      "say": "Saves a scrubbed log file you can send when something goes wrong.",
+      "files": [
+        "showcase/tauri/sidecar/diagnostics.mjs"
+      ],
+      "links": [
+        "settings-panel"
+      ]
+    }
+  ],
+  "hubs": [
+    "showcase/tauri/src-tauri/src/main.rs",
+    "showcase/tauri/sidecar/sidekick.mjs",
+    "showcase/roamies/host.js"
+  ],
+  "ignore": [
+    "showcase/lab/",
+    "showcase/tauri/dist/",
+    "showcase/tauri/src-tauri/target/",
+    "showcase/tauri/sidecar/bench/",
+    "showcase/tauri/sidecar/test/",
+    "showcase/tauri/sidecar/node_modules/",
+    ".github/",
+    "docs/"
+  ]
+}
