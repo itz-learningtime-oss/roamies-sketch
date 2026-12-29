@@ -22,7 +22,7 @@
     "@kenkaiiii/gg-agent": "7.13.3",
     "@kenkaiiii/gg-ai": "7.13.3",
     "@kenkaiiii/gg-core": "7.13.3",
-    "@kenkaiiii/gg-engine": "7.13.3",
+    "@kenkaiiii/gg-engine": "8.7.3",
     "zod": "4.6.7"
   },
   "devDependencies": {
